@@ -1,4 +1,4 @@
-# How to run the App locally
+# Starting the app locally
 
 - Assuming you already installed MongoDB, if not, check the instruction below.
 - Start the MongoDB service & db run in a separate cmd (or terminal ):  
@@ -9,35 +9,8 @@ mongod
 ```
 mongo 
 ```
-- Open a new terminal/cmd, cd to the B5_Project folder
-
-Initialize these packages for the project:
-```
-npm install express ejs express-ejs-layouts http-status-codes --save
-npm i express-session accesscontrol -s
-npm i passport passport-local-mongoose -s
-```
-
-Packages to be installed for db setup:
-``` 
-npm i mpngodb -s
-npm i mongoose -s
-```
-
-Packages to install for db:
-``` 
-npm i mongoose-type-phone
-``` 
-
-For more simple testing you should also install nodemon (it is included in package.json). It updates the view on localhost automatically when the file is saved and lets you start with the npm start command:
-```
-npm i nodemon -g
-```
-Start application with:
-```
-npm start
-  ```
-or
+- Open a new terminal/cmd, cd to the B5_Project folder 
+- Start application with:
 ```
 node main.js
 ```
@@ -47,15 +20,6 @@ node main.js
 ```
 Server running on port: http://localhost:3000
 ```
-
-## App structure:
-- views: contains the html/ejs files.
-- controllers: contains the controllers which contain all functions
-- models:
-- routes:
-- main.js:
-- public: scripts, css files and images
-
 
 # Install MongoDB on device:
 
@@ -243,25 +207,3 @@ and query this:
 ```GET jobs/_search```
 
 The jobs are saved in MongoDB first and after that into Elasticsearch. If you use queries to edit the data in Kibana, the changes won’t be saved into MongoDB. 
-
-
-### Heroku & its installation for the project
-
-1. Install heroku
-``` npm install -g heroku ```
-- For Windows OS users run the command in the powershell (recommended as admin) 
-``` Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Unrestricted ```
-- Check the heroku version by typing heroku version. If this does not work, then set the path to heroku in the project folder:
-``` C:\Users\your_folder> SET PATH = C:\Program Files\heroku\bin ```
-
-2. Create Procfile at the app's root.
-3. Add to the created file the line 
-```
-web: node main.js
-
-```
-4. Before running the create command, heroku may ask for login. Login to heroku as it demands in console.
-5. After login is successfully done, run ``` heroku create ```. The URL is generated.
-6. To publish the code from our git repository to heroku, run the command: ``` git push heroku master ```.
-
-If our application depends on the database, then the DB for production should be set up. 
